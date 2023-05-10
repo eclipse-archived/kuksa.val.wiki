@@ -1,1 +1,1 @@
-<iframe src="https://boschglobal.github.io/kuksa.website/resources/"></iframe>
+[calendar with all planned developer meetings]("https://boschglobal.github.io/kuksa.website/resources/")
