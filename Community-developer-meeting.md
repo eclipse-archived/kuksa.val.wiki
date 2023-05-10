@@ -1,1 +1,1 @@
-In the sub pages of this page you can find the agenda and outcome of our bi-weekly KUKSA community developer meetings at https://eclipse.zoom.us/j/87644929505?pwd=cTRpYklVaS9xYjlhMXRtbS9IN0FCQT09
+<iframe src="https://boschglobal.github.io/kuksa.website/resources/"></iframe>
