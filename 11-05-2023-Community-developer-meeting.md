@@ -16,9 +16,9 @@ either extend https://github.com/eclipse/kuksa.val/doc/quickstart.md or maybe in
 
 # Summary
 ## Links
-https://github.com/eclipse/kuksa.val/blob/master/doc/KUKSA.val_data_broker/authorization.md
-https://covesa.github.io/vehicle_signal_specification/
-https://www.youtube.com/playlist?list=PLr05oh3aCa0Qb2_FpEdXC1w1tsJaDrhCE
-https://wiki.covesa.global/display/WIK4/COVESA+All+Member+Meeting+~+April+25-27%2C+2023
+* https://github.com/eclipse/kuksa.val/blob/master/doc/KUKSA.val_data_broker/authorization.md
+* https://covesa.github.io/vehicle_signal_specification/
+* https://www.youtube.com/playlist?list=PLr05oh3aCa0Qb2_FpEdXC1w1tsJaDrhCE
+* https://wiki.covesa.global/display/WIK4/COVESA+All+Member+Meeting+~+April+25-27%2C+2023
 
 Participants: 8
