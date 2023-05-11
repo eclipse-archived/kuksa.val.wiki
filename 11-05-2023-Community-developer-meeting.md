@@ -6,7 +6,7 @@
 * Discussion: Documentation improvement & discoverability (Sven Erik Jeroschewski)
 
 # Outcome
-##Presentation part
+## Presentation part
 Where is authorization documented: see Links in Summary section
 ## Report part
 See links in Summary section
