@@ -1,3 +1,10 @@
+# Checking links
+
+The commands below can be used to verify that links in markdown files works as expected
+
+`npm install -g markdown-link-check`
+`find . -name \*.md -print0 | xargs -0 -n1 markdown-link-check`
+
 # Creating Pre-releases for kuksa-client
 
 For testing purposes [kuksa.val.feeders](https://github.com/eclipse/kuksa.val.feeders) may need pre-releases of the [kuksa-client](https://github.com/eclipse/kuksa.val/tree/master/kuksa-client) Python package. This can be done as follows.
