@@ -3,6 +3,7 @@
 The commands below can be used to verify that links in markdown files works as expected
 
 `npm install -g markdown-link-check`
+
 `find . -name \*.md -print0 | xargs -0 -n1 markdown-link-check`
 
 # Creating Pre-releases for kuksa-client
