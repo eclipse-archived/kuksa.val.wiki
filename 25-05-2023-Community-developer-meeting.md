@@ -3,6 +3,7 @@
 # Agenda
 * Presentation: array support in clients (Lukas Mittag)
 * Discussion: (Better) feedback on actuation / set of actuators (Issue:https://github.com/eclipse/kuksa.val/issues/560) (Sebastian Schildt, John Argerus)
+* Discussion about uProtocol (GM)
 
 # Outcome
 ## Presentation part
