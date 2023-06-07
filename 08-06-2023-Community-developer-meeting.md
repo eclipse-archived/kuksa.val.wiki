@@ -5,7 +5,7 @@
 - bidirectional dbc provider (Erik Jaegervall)
 - csv provider/recorder (Sven Erik Jeroschewski)
 * Report:
-* Discussion: 
+* Discussion: (optional) get all metadata python API
 
 # Outcome
 ## Presentation part
