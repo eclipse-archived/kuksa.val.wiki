@@ -3,7 +3,7 @@
 # Agenda
 * Presentation: 
  1. bidirectional dbc provider (Erik Jaegervall)
- 2. csv provider/recorder (Sven Erik Jeroschewski)
+ 2. [csv provider/recorder](https://github.com/eclipse/kuksa.val.feeders/tree/main/csv_provider) (Sven Erik Jeroschewski)
 * Report:
 * Discussion:
 
