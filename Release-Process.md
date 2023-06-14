@@ -1,3 +1,5 @@
+See also content of previous releases
+
 # Checking links
 
 The commands below can be used to verify that links in markdown files works as expected
