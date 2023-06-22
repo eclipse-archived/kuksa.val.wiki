@@ -91,21 +91,32 @@ Error                       | When                | Comment and Possible change 
 ----------------------------|---------------------|-----------------------------|
 Code::Unauthenticated       | No permission metadata provided  | 
 Code::InvalidArgument       | No entry specified, invalid field  | 
-Code::InvalidArgument       | General subscription error  | 
-Code::InvalidArgument       | General subscription error  | 
+Code::InvalidArgument       | General errors on subscribe, like SubscriptionError::NotFound, SubscriptionError::InvalidInput  | gRPC errors seems OK
 
 *Error handling for permission might need to be updated, right now you can subscribe but get a "Not available" when it is updated*
 
+#### GetServerInfo
 
+Always retuns OK
 
 ## sdv.databroker.v1
 
 This interface describes the gRPC interface one can use to interact solely with `kuksa-databroker`.
 It is not implemented by `kuksa-val-server` and is not planned to be in the future.
 
-- [broker.proto](../../kuksa_databroker/proto/sdv/databroker/v1/broker.proto)
-- [types.proto](../../kuksa_databroker/proto/sdv/databroker/v1/types.proto)
-- [collector.proto](../../kuksa_databroker/proto/sdv/databroker/v1/collector.proto)
+- [broker.proto](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/proto/sdv/databroker/v1/broker.proto)
+- [types.proto](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/proto/sdv/databroker/v1/types.proto)
+- [collector.proto](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/proto/sdv/databroker/v1/collector.proto)
+
+
+### Summary of current errors
+
+[broker.rs](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/databroker/src/grpc/sdv_databroker_v1/broker.rs)
+[collector.rs](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/databroker/src/grpc/sdv_databroker_v1/collector.rs)
+[Tonic/gRPC error codes](https://docs.rs/tonic/latest/tonic/enum.Code.html)
+[gRPC usage guidelines](https://grpc.github.io/grpc/cpp/md_doc_statuscodes.html), for C, but are quite general
+
+*TODO: Currently not described!*
 
 ## kuksa.proto (deprecated)
 
