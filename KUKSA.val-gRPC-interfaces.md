@@ -5,8 +5,8 @@ This wiki page originates from this [PR](https://github.com/eclipse/kuksa.val/pu
 ## kuksa.val.v1
 
 This interface describes the unified gRPC interface which is split in 2 protobuf definitions:
-- [val.proto](../../proto/kuksa/val/v1/val.proto) holding the `VAL` service and associated RPC definitions.
-- [types.proto](../../proto/kuksa/val/v1/types.proto) holding the core data types to support VSS needs.
+- [val.proto](https://github.com/eclipse/kuksa.val/blob/master/proto/kuksa/val/v1/val.proto) holding the `VAL` service and associated RPC definitions.
+- [types.proto](https://github.com/eclipse/kuksa.val/blob/master/proto/kuksa/val/v1/types.proto) holding the core data types to support VSS needs.
 
 This interface is currently implemented by `kuksa-databroker` and shall soon be implemented by `kuksa-val-server`.
 
@@ -48,6 +48,54 @@ message Status {
 ```
 
 This way clients would only need to care about `grpc.aio.AioRpcError` that might be raised.
+
+### Summary of current errors
+
+[val.proto](https://github.com/eclipse/kuksa.val/blob/master/proto/kuksa/val/v1/val.proto)
+[val.rs](https://github.com/eclipse/kuksa.val/blob/master/kuksa_databroker/databroker/src/grpc/kuksa_val_v1/val.rs)
+[Tonic/gRPC error codes](https://docs.rs/tonic/latest/tonic/enum.Code.html)
+[gRPC usage guidelines](https://grpc.github.io/grpc/cpp/md_doc_statuscodes.html), for C, but are quite general
+
+#### Get
+
+Error                       | When                | Comment and Possible change |
+----------------------------|---------------------|-----------------------------|
+Code::Unauthenticated       | No permission metadata provided  | 
+Code::InvalidArgument       | No datapoint requested, invalid view  | 
+Code::Ok + 404 + not_found  | Path not found | Code::NotFound
+Code::Ok + 401 + unauthorized | Authorization/Token expired | Code::PermissionDenied
+Code::Ok + 403 + forbidden | Insufficient permissions | Code::PermissionDenied
+
+*For Code::OK field `error` is copied from `errors[0]`*
+
+
+#### Set
+
+Error                       | When                | Comment and Possible change |
+----------------------------|---------------------|-----------------------------|
+Code::Unauthenticated       | No permission metadata provided  | 
+Code::InvalidArgument       | No datapoint specified, no view specified, Setting target value for something not an actuator  | 
+Code::Ok + 404 + not_found  | Path not found | Code::NotFound
+Code::Ok + 400 + type mismatch  | Wrong type | Code::InvalidArgument
+Code::Ok + 400 + unsupported type  | Signal/datatype not supported by KUKSA.val? | Code::Unimplemented
+Code::Ok + 400 + value out of bounds  | Values does not fit type | Code::InvalidArgument
+Code::Ok + 401 + unauthorized | Authorization/Token expired | Code::PermissionDenied
+Code::Ok + 403 + forbidden | Insufficient permissions | Code::PermissionDenied
+
+*For Code::OK field `error` is always None! (i.e. different compared to Get)*
+
+
+#### Subscribe
+
+Error                       | When                | Comment and Possible change |
+----------------------------|---------------------|-----------------------------|
+Code::Unauthenticated       | No permission metadata provided  | 
+Code::InvalidArgument       | No entry specified, invalid field  | 
+Code::InvalidArgument       | General subscription error  | 
+
+*Unclear what errors are given for permission errors*
+
+
 
 ## sdv.databroker.v1
 
