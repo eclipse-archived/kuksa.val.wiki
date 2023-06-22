@@ -92,8 +92,9 @@ Error                       | When                | Comment and Possible change 
 Code::Unauthenticated       | No permission metadata provided  | 
 Code::InvalidArgument       | No entry specified, invalid field  | 
 Code::InvalidArgument       | General subscription error  | 
+Code::InvalidArgument       | General subscription error  | 
 
-*Unclear what errors are given for permission errors*
+*Error handling for permission might need to be updated, right now you can subscribe but get a "Not available" when it is updated*
 
 
 
