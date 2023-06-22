@@ -116,7 +116,7 @@ To be able to use a pre-release two things must be modifed. The first version de
 The [requirements.txt](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.txt) file must be regenerated considering pre-releases.
 
 ```console
-pip-compile --pre requirements.in
+pip-compile --upgrade --pre requirements.in
 ```
 
 Finally any file using `pip install` must be updated to also include pre-releases, like [Dockerfile](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/Dockerfile)
