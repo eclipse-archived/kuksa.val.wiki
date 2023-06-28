@@ -1,11 +1,47 @@
 There is a new Github organization [eclipse-kuksa](https://github.com/eclipse-kuksa). Over time it is proposed that content in this repository shall be moved to one or more new repositories in the new organization. This page proposes a possible split
 
+## General idea
+
+* Create one repo `kuksa-common` where we put artifacts that typically are shared, `*.proto`, VSS-data in JSON format, JWT example tokens, example TLS keys/certs. Applications (Broker, Server, Feeders/Providers, Services) in other repos can then decide if they want to include `kuksa-common` as submodule or clone wanted version as part of the build process, or if necessary just copy the relevant files
+* Create one repo `kuksa-doc` for general documentation on the KUKSA.val solution. Like general security concept, deployment concept, and so on. Shall as much a possible refer to more detailed information in other repositories
+* Create one repo `kuksa-test`for integration tests
+
+This would give a logical dependency grpah like below:
+
+```mermaid
+flowchart LR
+    kuksadoc[kuksa-doc]
+    kuksatest[kuksa-test]
+    kuksacommon[kuksa-common]
+    databroker[kuksa-databroker]
+    client[kuksa-client]
+    dbcfeeder[kuksa-dbcfeeder]
+    gpsfeeder[kuksa-gpsfeeder]
+    databroker-->kuksacommon
+    client-->kuksacommon
+    dbcfeeder-->client
+    gpsfeeder-->client
+    dbcfeeder-->kuksacommon
+    gpsfeeder-->kuksacommon
+    kuksadoc-->client
+    kuksadoc-->databroker
+    kuksadoc-->kuksacommon
+    kuksadoc-->dbcfeeder
+    kuksadoc-->gpsfeeder
+    kuksatest-->client
+    kuksatest-->databroker
+    kuksatest-->kuksacommon
+    kuksatest-->dbcfeeder
+    kuksatest-->gpsfeeder
+    kuksadoc-->kuksatest
+```
+
 ## Suggested Move
 
 Folder   | Suggested new repo | Comment / Used By
 ---------|--------------------|------------------
-data/vss-core | kuksa-common |
-doc | kuksa-doc
+data/vss-core | kuksa-common | 
+doc | kuksa-doc | Only general and basic information, detailed documentation for applications shall exist in the same repo as the application
 jwt | kuksa-common
 kuksa_databroker (except *.proto) | [kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) |
 kuksa_databroker (*.proto only) | kuksa-common |
