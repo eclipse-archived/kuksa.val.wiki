@@ -128,8 +128,4 @@ RUN /opt/venv/bin/python3 -m pip install --upgrade pip \
 
 # How to create kuksa.val.feeder releases.
 
-A suggested approach when it is time to release a kuksa.val.feeder component is to:
-
-* Make sure that a stable new `kuksa-client`exists in [pypi](https://pypi.org/project/kuksa-client/#history).
-* Adapt all `requirements.in`, `requirements.txt` so they use the official version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` to include an official version.
-* Remove all `--pre` statements from e.g. Dockerfile to make sure that we by mistake get pre-releases. 
+See https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process
