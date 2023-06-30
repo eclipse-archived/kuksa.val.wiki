@@ -129,3 +129,13 @@ RUN /opt/venv/bin/python3 -m pip install --upgrade pip \
 # How to create kuksa.val.feeder releases.
 
 See https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process
+
+
+# Docker version matrix
+
+Component   | master | tagged | latest | other
+------------|------|--------|------- |------
+databroker | yes | yes | yes (latest tagged) | no
+kuksa-val     | yes | yes | yes (latest tagged) | no
+kuksa-client     | yes | yes | yes (latest tagged) | no
+databroker-cli     | yes | yes | yes (latest tagged) | no
