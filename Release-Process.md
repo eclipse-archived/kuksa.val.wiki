@@ -26,6 +26,9 @@ cd ~/kuksa.val
 git clean -fdx
 git tag -a 0.4.0a1
 ```
+
+The pre-release identifier (`a1` above) shall follow PEP versioning rules. As of now we have started with `a1`, i.e. `a0` has not been used.
+
 You can check that you get the wanted version like below. If you get something saying `post` or `dirty` your repository is likely not clean or you have not tagged the latest commit. The warning comes from [pyproject.toml](https://github.com/eclipse/kuksa.val/blob/master/kuksa-client/pyproject.toml) but does not have any effect.
 
 ```console
@@ -111,7 +114,7 @@ pip3 install --pre --index-url https://test.pypi.org/simple/  kuksa-client==0.4.
 
 # Using pre-releases in kuksa.val.feeder
 
-To be able to use a pre-release two things must be modifed. The first version dependency like in [requirements.in](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.in). There the dependency must be changed so it includes or possibly even require a newer version. For the `0.4.0a1` example the version requirement `kuksa-client ~= 0.3.0` must be changed, for example to `kuksa-client > 0.3`. That will accept any 0.4.* release, including pre-releases. Specifying `kuksa-client ~= 0.4.0` does not work.
+To be able to use a pre-release two things must be modifed. The first version dependency like in [requirements.in](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.in). There the dependency must be changed so it includes or possibly even require a newer version. For the `0.4.0a1` example the version requirement `kuksa-client ~= 0.3.0` must be changed, for example to `kuksa-client >= 0.4.0a1`. That will accept any 0.4.* release (we hope), including pre-releases. Specifying `kuksa-client ~= 0.4.0` does not work.
 
 The [requirements.txt](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.txt) file must be regenerated considering pre-releases.
 
