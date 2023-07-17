@@ -40,6 +40,7 @@ user@debian:~/kuksa.val/kuksa-client$ python -m setuptools_git_versioning
 Then you can build the distribution like this. Make sure that the end-result will have names similar to this.
 
 ```console
+user@debian:~/kuksa.val/kuksa-client$ rm -rf dist 
 user@debian:~/kuksa.val/kuksa-client$ python -m build
 tag_filter is not a valid function reference: Wrong reference name: [0-9]+.[0-9]+.[0-9]+
 * Creating virtualenv isolated environment...
