@@ -17,5 +17,13 @@ https://martin-thoma.com/software-development-stages/
 Proposed Version Handling:
 
 * If we release a new version of the server solutions (KUKSA.val Server and KUKSA.val Databroker) or the SDKs (KUKSA.val Python Client, KUKSA.val Go Client) we shall strive to test the "Production/Stable" and "Mature" components using or depending the updated server/SDK with the new server/SDK as soon as possible.
+* If no-one volunteer to test/update the "Production/Stable" and "Mature" components then they may be degraded to "Inactive"
 
 _Any Production/Stable/Mature component shall always "work" with latest release server/SDK_
+
+Proposed maintenance strategy:
+
+* If a bug or vulnerability is found - fixing it should have a high priority if the component is in state Beta, Production/Stable or Mature
+* Exception: Individual features in "Production/Stable" components may be considered as "Mature" or "Inactive"
+* For Pre-Alpha/Alpha fixing bugs and vulnerabilities has no priority, focus is in on feature growth
+* If no-one volunteer to fix "Production/Stable" and "Mature" components then they may be degraded to "Inactive"
