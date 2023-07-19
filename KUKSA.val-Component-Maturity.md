@@ -3,16 +3,35 @@ This is a suggestion on how to classify KUKSA.val components. Idea is to use PyP
 https://pypi.org/classifiers/
 https://martin-thoma.com/software-development-stages/
 
-|   Status              | KUKSA.val Meaning                                               | Components
-|-----------------------|-----------------------------------------------------------------|---------------------|
-| Planning              | No software exists | None                                          
-| Pre-Alpha             | In development | None
-| Alpha                 | Usable for Internal use, Demo and Proof-of-Concept | KUKSA.val SOME/IP Feeder, KUKSA.val Replay, KUKSA.val CSV Provider, KUKSA.val Example HVAC Service, KUKSA.val Example Seat Service, KUKSA.val Mock Service
-| Beta                  | Usable for Evaluation and Testing Purposes, well maintained | KUKSA.val DDS Provider
-| Production/Stable     | Feature Complete, reasonably well tested, well maintained | KUKSA.val Client, KUKSA.val Databroker, KUKSA.val DBC Feeder 
-| Mature                | No new features planned, minimal maintenance | KUKSA.val Server, KUKSA.val Go Client, KUKSA.val GPS Feeder, 
+|   Status              | KUKSA.val Meaning                                               | 
+|-----------------------|-----------------------------------------------------------------|
+| Planning              | No software exists                                          
+| Pre-Alpha             | In development 
+| Alpha                 | Usable for Internal use, Demo and Proof-of-Concept 
+| Beta                  | Usable for Evaluation and Testing Purposes, well maintained
+| Production/Stable     | Feature Complete, reasonably well tested, well maintained 
+| Mature                | No new features planned, minimal maintenance
 | Inactive              | No maintenance, not tested/updated when other components are updated
-| TBD                   | Components where no decision yet has been taken | S3 Uploader, Node red dashboard
+| TBD                   | Components where no decision yet has been taken
+
+
+|   Component           | Status         | Exceptions/Comments/Rationale
+|-----------------------|----------------|---------------------|
+| KUKSA.val SOME/IP Feeder| Alpha        | Not generic, can only be used as designbase                                         
+| KUKSA.val Replay        | Alpha        | Only intended for test purposes                                       
+| KUKSA.val CSV Provider  | Alpha        | Only intended for test purposes
+| KUKSA.val Example HVAC Service| Alpha        | Not generic, can only be used as designbase     
+| KUKSA.val Example Seat Service| Alpha        | Not generic, can only be used as designbase     
+| KUKSA.val Mock Service| Alpha        | Only intended for test purposes      
+| KUKSA.val DDS Provider| Beta        | Not sufficiently tested/proven yet      
+| KUKSA.val Client      | Production/Stable        | Websocket connection functionality in status "Mature"  
+| KUKSA.val Databroker  | Production/Stable        | 
+| KUKSA.val DBC Feeder  | Production/Stable        | J1939 functionality in Alpha status as no public test files exist
+| KUKSA.val Server      | Mature        | No contributor showing strong interest in VISS/Websocket/C++
+| KUKSA.val Go Client      | Mature        | No contributor showing strong interest in Golang
+| KUKSA.val GPS Feeder      | Mature        | No contributor showing strong interest in extending functionality
+| KUKSA.val S3 Uploader      | TBD     | Unclear if anyone is interested in this component
+| KUKSA.val Node red dashboard  | TBD     |  Unclear if anyone is interested in this component
 
 Proposed Version Handling:
 
