@@ -13,7 +13,7 @@ Or stricter:
 `markdown-link-check -q -a 403,200 *.md`
 
 
-# Creating Pre-releases for kuksa-client
+# Creating Releases/Pre-releases for kuksa-client
 
 For testing purposes [kuksa.val.feeders](https://github.com/eclipse/kuksa.val.feeders) may need pre-releases of the [kuksa-client](https://github.com/eclipse/kuksa.val/tree/master/kuksa-client) Python package. This can be done as follows.
 
@@ -113,7 +113,7 @@ pip3 install --pre --index-url https://test.pypi.org/simple/  --extra-index-url
 pip3 install --pre --index-url https://test.pypi.org/simple/  kuksa-client==0.4.0a1
 ```
 
-# Using pre-releases in kuksa.val.feeder
+## Using pre-releases in kuksa.val.feeder
 
 To be able to use a pre-release two things must be modifed. The first version dependency like in [requirements.in](https://github.com/eclipse/kuksa.val.feeders/blob/main/dbc2val/requirements.in). There the dependency must be changed so it includes or possibly even require a newer version. For the `0.4.0a1` example the version requirement `kuksa-client ~= 0.3.0` must be changed, for example to `kuksa-client >= 0.4.0a1`. That will accept any 0.4.* release (we hope), including pre-releases. Specifying `kuksa-client ~= 0.4.0` does not work.
 
@@ -134,6 +134,22 @@ RUN /opt/venv/bin/python3 -m pip install --upgrade pip \
 
 See https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process
 
+# Create KUKSA.val Github release
+
+* Tag the repo and upload tag
+* Hopefully this will trigger builds of at least databroker and databroker-cli and publish new docker containers
+* Fetch `*.zip` binaries for databroker and databroker-cli
+
+Take latest arm64/amd64 images from latest build on `master` (or the right tag)
+
+https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker_build.yml
+https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_build.yml
+
+I.e. in total 4 *.zip files shall be downloaded and added to the release
+
+* Create a pre-release based on tag.
+* Copy instructions based on previous release, i.e. information on how to fetch from docker
+* Also say something about the included *.zip files
 
 # Docker version matrix
 
