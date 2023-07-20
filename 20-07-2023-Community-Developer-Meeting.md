@@ -9,14 +9,16 @@
 
 # Outcome
 ## Presentation part
-
+Did not happen to few people
 ## Report part
 
 ## Discussion part 
+DBC provider: undefined values in CAN J1939 -> check min/max of dbc
+autocompletion feature: discussed how branches shall be handled -> minor change of API? Also discussed what * should give back
 
 
 # Summary
 ## Links
 
 
-Participants:
+Participants: 8
