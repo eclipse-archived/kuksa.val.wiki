@@ -26,7 +26,35 @@ Abbreviations
 Left of "equal" denotes Server, right of "equal" denotes client side
 "Minus" used to separate parts
 
-* DB=PC
+# Databroker (Insecure, No TLS)
+
+`erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metadata ../data/vss-core/vss_release_4.0.json --insecure`
+
+## Python Client test
+
+```
+(kuksa-client) erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --insecure
+
+
+Test Client> setValue Vehicle.Speed 33
+OK
+
+Test Client> getValue Vehicle.Speed
+```
+
+## Databroker CLI
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli
+...
+sdv.databroker.v1 > feed Vehicle.Speed 44
+[feed]  OK  
+sdv.databroker.v1 > get Vehicle.Speed
+[get]  OK  
+Vehicle.Speed: 44.00
+```
+
+
 * DB-TOK=PC
 * DB-TLS=PC
 * DB-TOK-TLS-D=PC-D
