@@ -1,0 +1,36 @@
+This page intends to list the tests that we shall/must do before we do a release for this repository. The intention of the release test is to do a reasonable regression test for components listed as Beta/Production/Stable/Mature in the [KUKSA Component Maturity Overview](https://github.com/eclipse/kuksa.val/wiki/KUKSA.val-Component-Maturity). It is assumed that new features of individual components have been thoroughly tested, the focus of the release test is to verify that there are no regressions. For capacity reasons the tests have no intention to cover all possible use cases.
+
+# Prerequisites 
+
+* No outstanding Pull Requests that may affect component behavior.
+* CI Docker builds on latest master has succeeded
+* Pre-release of kuksa-client exists on [PyPI](https://pypi.org/project/kuksa-client/#history)
+
+# Tests
+
+## Basic functionality, TLS and Tokens
+
+Verify that reading and writing Vehicle.Speed works for the following combinations
+
+Abbreviations
+
+* DB = Databroker
+* S = Server
+* TOK = JWT Tokens
+* TLS = TLS
+* D = DOCKER (If not mantioned native shall be used)
+* DBC = Databroker Client
+* PC = Python Client
+* GC = Go Client
+
+Left of "equal" denotes Server, right of "equal" denotes client side
+"Minus" used to separate parts
+
+* DB=PC
+* DB-TOK=PC
+* DB-TLS=PC
+* DB-TOK-TLS-D=PC-D
+* DB-TOK-TLS=DBC
+* DB=DBC-D
+* DB=GC
+* DBC
