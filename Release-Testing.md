@@ -207,3 +207,45 @@ sdv.databroker.v1 >
 ## Go Client
 
 **NOTE: Go Client does not support TLS, test skipped**
+
+# Databroker Docker
+
+Verify first that `Databroker:master` is recently built and there is no pending/queued builds
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ docker pull ghcr.io/eclipse/kuksa.val/databroker:master
+erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa.val/kuksa_certificates:/certs   ghcr.io/eclipse/kuksa.val/databroker:master --tls-cert /certs/Server.pem --tls-private-key /certs/Server.key --jwt-public-key /certs/jwt/jwt.key.pub
+```
+
+## Kuksa-client (native)
+
+Test as above for TLS + Token
+
+## Kuksa-client (Docker)
+
+**Note: Verify that correct version is shown!**
+
+```
+erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host ghcr.io/eclipse/kuksa.val/kuksa-client:master --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate /certs/CA.pem --tls-server-name Server
+Welcome to Kuksa Client version 0.1.6
+...
+Secure gRPC channel connected.
+Test Client> authorize /jwt/provide-all.token
+"Authenticated"
+
+Test Client> setValue Vehicle.Speed 63
+OK
+
+Test Client> getValue Vehicle.Speed
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 63.0,
+        "timestamp": "2023-07-21T11:31:28.461371+00:00"
+    }
+}
+
+Test Client> 
+```
+
+
