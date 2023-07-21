@@ -23,6 +23,7 @@ To create a pre-release a clean tagged repository is needed. Note that the whole
 
 ```console
 cd ~/kuksa.val
+# Or do a "git status" and check that it reports a clean status
 git clean -fdx
 git tag -a 0.4.0a1
 ```
