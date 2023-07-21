@@ -6,25 +6,6 @@ This page intends to list the tests that we shall/must do before we do a release
 * CI Docker builds on latest master has succeeded
 * Pre-release of kuksa-client exists on [PyPI](https://pypi.org/project/kuksa-client/#history)
 
-# Tests
-
-## Basic functionality, TLS and Tokens
-
-Verify that reading and writing Vehicle.Speed works for the following combinations
-
-Abbreviations
-
-* DB = Databroker
-* S = Server
-* TOK = JWT Tokens
-* TLS = TLS
-* D = DOCKER (If not mantioned native shall be used)
-* DBC = Databroker Client
-* PC = Python Client
-* GC = Go Client
-
-Left of "equal" denotes Server, right of "equal" denotes client side
-"Minus" used to separate parts
 
 # Basic testing with Databroker (Insecure, No TLS)
 
@@ -173,11 +154,56 @@ Test Client> getValue Vehicle.CurrentLocation.Latitude
     }
 }
 ```
+# Basic testing with Databroker (Tokens and TLS)
 
-* DB-TOK=PC
-* DB-TLS=PC
-* DB-TOK-TLS-D=PC-D
-* DB-TOK-TLS=DBC
-* DB=DBC-D
-* DB=GC
-* DBC
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metadata ../data/vss-core/vss_release_4.0.json --tls-cert ../kuksa_certificates/Server.pem --tls-private-key ../kuksa_certificates/Server.key --jwt-public-key ../kuksa_certificates/jwt/jwt.key.pub
+```
+## Kuksa-client
+
+Verify with Kuksa-client that connection works
+```
+erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate ../kuksa_certificates/CA.pem --tls-server-name Server
+...
+Secure gRPC channel connected.
+Test Client> authorize ../jwt/provide-all.token
+"Authenticated"
+
+Test Client> setValue Vehicle.Speed 12         
+OK
+
+Test Client> getValue Vehicle.Speed   
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 12.0,
+        "timestamp": "2023-07-21T09:12:42.968598+00:00"
+    }
+}
+
+Test Client> 
+
+```
+
+## Databroker-cli
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli -- --token-file ../jwt/provide-all.token --ca-cert ../kuksa_certificates/CA.pem
+    Finished dev [unoptimized + debuginfo] target(s) in 0.20s
+     Running `/home/erik/kuksa.val/target/debug/databroker-cli --token-file ../jwt/provide-all.token --ca-cert ../kuksa_certificates/CA.pem`
+
+...
+
+sdv.databroker.v1 > feed Vehicle.Speed 5
+[feed]  OK  
+sdv.databroker.v1 > get Vehicle.Speed
+[get]  OK  
+Vehicle.Speed: 5.00
+sdv.databroker.v1 > 
+
+```
+
+## Go Client
+
+**NOTE: Go Client does not support TLS, test skipped**
