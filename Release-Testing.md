@@ -224,6 +224,7 @@ Test as above for TLS + Token
 ## Kuksa-client (Docker)
 
 **Note: Verify that correct version is shown!**
+**TODO!!!**
 
 ```
 erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host ghcr.io/eclipse/kuksa.val/kuksa-client:master --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate /certs/CA.pem --tls-server-name Server
@@ -247,5 +248,45 @@ Test Client> getValue Vehicle.Speed
 
 Test Client> 
 ```
+
+# KUKSA Server (native, TLS + cert)
+
+This is the default setting if using default config
+
+```
+./kuksa-val-server  --vss ./vss_release_4.0.json
+```
+
+## KUKSA Client Docker
+
+Do as below, checks given as comments with `#`
+
+```
+erik@debian3:~/kuksa.val$ docker run --rm -it --net=host kuksa-client:latest
+Welcome to Kuksa Client version 0.4.0a5.post9+git.77a1d363
+
+# Verify that version is as expected
+
+Websocket connected securely.
+
+Test Client> getValue Vehicle.Speed
+
+# Shall give authorization error
+
+Test Client> authorize /kuksa-client/kuksa_certificates/jwt/super-admin.json.token
+
+# Shall be accepted
+
+Test Client> setValue Vehicle.Speed 54
+
+# OK
+
+Test Client> getValue Vehicle.Speed
+
+# OK
+
+Test Client> 
+```
+
 
 
