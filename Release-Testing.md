@@ -288,5 +288,8 @@ Test Client> getValue Vehicle.Speed
 Test Client> 
 ```
 
+# KUKSA Server Docker
 
-
+```
+docker pull ghcr.io/eclipse/kuksa.val/kuksa-val:master
+```
