@@ -293,3 +293,30 @@ Test Client>
 ```
 docker pull ghcr.io/eclipse/kuksa.val/kuksa-val:master
 ```
+
+## KUKSA-Client (docker or not)
+
+Test with kuksa-client like above
+
+## DBCFeeder
+
+Change config to connect to KUKSA.val, typically use:
+
+```
+
+[general]
+
+server_type = kuksa_val_server
+port = 8090
+tls = True
+tls_server_name=localhost
+token=../../kuksa.val/kuksa_certificates/jwt/super-admin.json.token
+```
+
+Run as `./dbcfeeder.py`
+
+Verify that `Vehicle.Speed` changes
+
+
+
+
