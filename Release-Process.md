@@ -1,5 +1,16 @@
 See also content of previous releases
 
+# Release Process in short
+
+1. Merge all functional changes that should be included
+2. Create a PyPI pre-release of Kuksa-client (needed for sanity checks)
+3. Perform testing according to https://github.com/eclipse/kuksa.val/wiki/Release-Testing
+4. When all findings are corrected and if needed retested, then tag and upload a tag
+5. Create an official PyPI release of kuksa-client
+6. Update kuksa.val.feeders to use the new official PyPI release (remove `--pre, set version, regenerate from `*.in`) and do some sanity check
+7. If it works create a Github pre-release
+8. Ask project owners to review and approve release, When done transform to real release
+
 # Checking links
 
 The commands below can be used to verify that links in markdown files works as expected
