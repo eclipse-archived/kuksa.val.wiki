@@ -16,6 +16,7 @@ See also content of previous releases
 - [ ] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
+- [ ] Update kuksa-client references to `>=` in kuksa.val.feeders
 
 # Release Process in short
 
@@ -196,3 +197,4 @@ I.e. in total 4 *.zip files shall be downloaded and added to the release
 - [ ] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
+- [ ] Update kuksa-client references to `>=` in kuksa.val.feeders
