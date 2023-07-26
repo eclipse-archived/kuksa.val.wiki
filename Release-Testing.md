@@ -224,7 +224,7 @@ Test as above for TLS + Token
 ## Kuksa-client (Docker)
 
 **Note: Verify that correct version is shown!**
-**TODO!!!**
+
 
 ```
 erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host ghcr.io/eclipse/kuksa.val/kuksa-client:master --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate /certs/CA.pem --tls-server-name Server
@@ -318,5 +318,35 @@ Run as `./dbcfeeder.py`
 Verify that `Vehicle.Speed` changes
 
 
+# Test after creating new kuksa-client PyPI package (TLS, token)
+
+Start databroker as above. Install kuksa-client and run it. Make sure you do not run from the directory where kuksa-client resides
+
+```
+erik@debian3:~$ pip install -U kuksa-client
+...
+Successfully installed kuksa-client-0.4.0
+
+erik@debian3:~$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate kuksa.val/kuksa_certificates/CA.pem --tls-server-name Server  
+...
+Welcome to Kuksa Client version 0.4.0
+Test Client> authorize kuksa.val/jwt/provide-all.token 
+"Authenticated"
+
+Test Client> setValue Vehicle.Speed 43
+OK
+
+Test Client> getValue Vehicle.Speed   
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 43.0,
+        "timestamp": "2023-07-26T09:21:14.432932+00:00"
+    }
+}
+
+Test Client> 
+
+```
 
 
