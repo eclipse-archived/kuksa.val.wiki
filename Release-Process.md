@@ -1,5 +1,22 @@
 See also content of previous releases
 
+# Checklist 0.4.0
+
+- [X] Make sure we are feature complete
+- [X] Create kuksa-client PyPI pre-release 
+- [X] Perform testing
+- [ ] Create local release tag
+- [ ] Upload "official" PyPI release
+- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
+- [ ] Feeder test passed
+- [ ] Create github tag for both kuksa.val and kuksa.val.feeders
+- [ ] Docker containers have been automatically generated
+- [ ] Create github pre-release of kuksa.val
+- [ ] Create github pre-release of kuksa.val.feeders
+- [ ] Project lead informed
+- [ ] Official release approval received
+- [ ] Releases transformed to official releases
+
 # Release Process in short
 
 1. Merge all functional changes that should be included
@@ -163,11 +180,19 @@ I.e. in total 4 *.zip files shall be downloaded and added to the release
 * Copy instructions based on previous release, i.e. information on how to fetch from docker
 * Also say something about the included *.zip files
 
-# Docker version matrix
+# Checklist Template
 
-Component   | master | tagged | latest | other
-------------|------|--------|------- |------
-databroker | yes | yes | yes (latest tagged) | no
-kuksa-val     | yes | yes | yes (latest tagged) | no
-kuksa-client     | yes | yes | yes (latest tagged) | no
-databroker-cli     | yes | yes | yes (latest tagged) | no
+- [ ] Make sure we are feature complete
+- [ ] Create kuksa-client PyPI pre-release 
+- [ ] Perform testing
+- [ ] Create local release tag
+- [ ] Upload "official" PyPI release
+- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
+- [ ] Feeder test passed
+- [ ] Create github tag for both kuksa.val and kuksa.val.feeders
+- [ ] Docker containers have been automatically generated
+- [ ] Create github pre-release of kuksa.val
+- [ ] Create github pre-release of kuksa.val.feeders
+- [ ] Project lead informed
+- [ ] Official release approval received
+- [ ] Releases transformed to official releases
