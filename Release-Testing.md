@@ -25,6 +25,7 @@ Test Client> getValue Vehicle.Speed
 
 ## Databroker CLI
 
+* NOTE: Verify that correct version number is shown in the "hello message!*
 ```
 erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli
 ...
