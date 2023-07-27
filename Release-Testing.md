@@ -349,4 +349,39 @@ Test Client>
 
 ```
 
+# Tests after creating new docker containers on ghcr.io
+
+In general, download containers:
+
+`docker pull ghcr.io/eclipse/kuksa.val/databroker:0.4`
+
+## Databroker
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa.val/kuksa_certificates:/certs ghcr.io/eclipse/kuksa.val/databroker:0.4 --tls-cert /certs/Server.pem --tls-private-key /certs/Server.key
+```
+
+Test with Python Client and CLI. Check that correct version is shown
+
+```
+erik@debian3:~/kuksa.val$ docker run --rm -it --net=host -v /home/erik/kuksa.val/kuksa_certificates:/certs ghcr.io/eclipse/kuksa.val/kuksa-client:0.4  --ip 127.0.0.1 --port 55555 --protocol grpc --cacertificate /certs/CA.pem --tls-server-name Server 
+Welcome to Kuksa Client version 0.4.0
+
+Secure gRPC channel connected.
+Test Client> setValue Vehicle.Speed 3
+OK
+
+Test Client> getValue Vehicle.Speed
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 3.0,
+        "timestamp": "2023-07-27T07:56:44.898774+00:00"
+    }
+}
+
+```
+
+
+
 
