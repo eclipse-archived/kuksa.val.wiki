@@ -5,12 +5,12 @@ See also content of previous releases
 - [X] Make sure we are feature complete
 - [X] Create kuksa-client PyPI pre-release 
 - [X] Perform testing
-- [ ] Create local release tag
-- [ ] Upload "official" PyPI release
-- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
-- [ ] Feeder test passed
+- [X] Create local release tag
+- [X] Upload "official" PyPI release
+- [X] Update kuksa.val.feeder components to use new PyPI release and test them
+- [X] Feeder test passed (Not Alpha components/features)
 - [ ] Create github tag for both kuksa.val and kuksa.val.feeders
-- [ ] Docker containers have been automatically generated
+- [ ] Docker containers have been triggered and generated
 - [ ] Create github pre-release of kuksa.val
 - [ ] Create github pre-release of kuksa.val.feeders
 - [ ] Project lead informed
@@ -188,9 +188,9 @@ I.e. in total 4 *.zip files shall be downloaded and added to the release
 - [ ] Create local release tag
 - [ ] Upload "official" PyPI release
 - [ ] Update kuksa.val.feeder components to use new PyPI release and test them
-- [ ] Feeder test passed
+- [ ] Feeder test passed  (Not Alpha components/features)
 - [ ] Create github tag for both kuksa.val and kuksa.val.feeders
-- [ ] Docker containers have been automatically generated
+- [ ] Docker containers have been triggered and generated
 - [ ] Create github pre-release of kuksa.val
 - [ ] Create github pre-release of kuksa.val.feeders
 - [ ] Project lead informed
