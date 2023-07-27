@@ -56,6 +56,8 @@ cargo update
     Updating databroker-proto v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-proto) -> v0.4.0
 ```
 
+Alternatively we could update only databroker, see https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html, but likely good to update everything
+
 ```console
 Verify that databroker-cli reports right version
 
