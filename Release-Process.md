@@ -3,6 +3,7 @@ See also content of previous releases
 # Checklist 0.4.0
 
 - [X] Make sure we are feature complete
+- [ ] Update RUST versions
 - [X] Create kuksa-client PyPI pre-release 
 - [X] Perform testing
 - [X] Create local release tag
@@ -40,6 +41,35 @@ Or stricter:
 
 `markdown-link-check -q -a 403,200 *.md`
 
+# Update Rust versions
+
+Find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
+Do a cargo update, make sure that version is as expected
+
+```console
+erik@debian3:~/kuksa.val$ !2247
+cargo update
+    Updating crates.io index
+    Updating databroker v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker) -> v0.4.0
+    Updating databroker-cli v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-cli) -> v0.4.0
+    Updating databroker-examples v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-examples) -> v0.4.0
+    Updating databroker-proto v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-proto) -> v0.4.0
+```
+
+```console
+Verify that databroker-cli reports right version
+
+
+  ⠀⠀⠀⢀⣤⣶⣾⣿⢸⣿⣿⣷⣶⣤⡀
+  ⠀⠀⣴⣿⡿⠋⣿⣿⠀⠀⠀⠈⠙⢿⣿⣦⠀
+  ⠀⣾⣿⠋⠀⠀⣿⣿⠀⠀⣶⣿⠀⠀⠙⣿⣷   
+  ⣸⣿⠇⠀⠀⠀⣿⣿⠠⣾⡿⠃⠀⠀⠀⠸⣿⣇⠀⠀⣶⠀⣠⡶⠂⠀⣶⠀⠀⢰⡆⠀⢰⡆⢀⣴⠖⠀⢠⡶⠶⠶⡦⠀⠀⠀⣰⣶⡀
+  ⣿⣿⠀⠀⠀⠀⠿⢿⣷⣦⡀⠀⠀⠀⠀⠀⣿⣿⠀⠀⣿⢾⣏⠀⠀⠀⣿⠀⠀⢸⡇⠀⢸⡷⣿⡁⠀⠀⠘⠷⠶⠶⣦⠀⠀⢠⡟⠘⣷
+  ⢹⣿⡆⠀⠀⠀⣿⣶⠈⢻⣿⡆⠀⠀⠀⢰⣿⡏⠀⠀⠿⠀⠙⠷⠄⠀⠙⠷⠶⠟⠁⠀⠸⠇⠈⠻⠦⠀⠐⠷⠶⠶⠟⠀⠠⠿⠁⠀⠹⠧
+  ⠀⢿⣿⣄⠀⠀⣿⣿⠀⠀⠿⣿⠀⠀⣠⣿⡿
+  ⠀⠀⠻⣿⣷⡄⣿⣿⠀⠀⠀⢀⣠⣾⣿⠟    databroker-cli                
+  ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
+```
 
 # Creating Releases/Pre-releases for kuksa-client
 
@@ -183,6 +213,7 @@ I.e. in total 4 *.zip files shall be downloaded and added to the release
 # Checklist Template
 
 - [ ] Make sure we are feature complete
+- [ ] Update RUST versions
 - [ ] Create kuksa-client PyPI pre-release 
 - [ ] Perform testing
 - [ ] Create local release tag
