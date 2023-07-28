@@ -10,8 +10,8 @@ See also content of previous releases
 - [X] Upload "official" PyPI release
 - [X] Update kuksa.val.feeder components to use new PyPI release and test them
 - [X] Feeder test passed (Not Alpha components/features)
-- [ ] Create github tag for both kuksa.val and kuksa.val.feeders
-- [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
+- [X] Create github tag for both kuksa.val and kuksa.val.feeders
+- [X] Docker containers have been triggered and generated and tested for both this repo and feeders
 - [ ] Create github pre-release of kuksa.val
 - [ ] Create github pre-release of kuksa.val.feeders
 - [ ] Project lead informed
@@ -209,8 +209,11 @@ https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_buil
 I.e. in total 4 *.zip files shall be downloaded and added to the release
 
 * Create a pre-release based on tag.
-* Copy instructions based on previous release, i.e. information on how to fetch from docker
+* For now, as long as repo has not been split, the release name shall be `KUKSA.val X.Y.Z Release`
+* Manually select previous release and generate release notes
+* Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
 * Also say something about the included *.zip files
+* Select "Set as a pre-release "
 
 # Checklist Template
 
