@@ -3,7 +3,7 @@ See also content of previous releases
 # Checklist 0.4.0
 
 - [X] Make sure we are feature complete
-- [ ] Update RUST versions
+- [X] Update RUST versions
 - [X] Create kuksa-client PyPI pre-release 
 - [X] Perform testing
 - [X] Create local release tag
@@ -11,7 +11,7 @@ See also content of previous releases
 - [X] Update kuksa.val.feeder components to use new PyPI release and test them
 - [X] Feeder test passed (Not Alpha components/features)
 - [ ] Create github tag for both kuksa.val and kuksa.val.feeders
-- [ ] Docker containers have been triggered and generated
+- [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
 - [ ] Create github pre-release of kuksa.val
 - [ ] Create github pre-release of kuksa.val.feeders
 - [ ] Project lead informed
