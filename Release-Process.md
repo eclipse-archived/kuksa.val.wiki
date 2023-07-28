@@ -12,8 +12,8 @@ See also content of previous releases
 - [X] Feeder test passed (Not Alpha components/features)
 - [X] Create github tag for both kuksa.val and kuksa.val.feeders
 - [X] Docker containers have been triggered and generated and tested for both this repo and feeders
-- [ ] Create github pre-release of kuksa.val
-- [ ] Create github pre-release of kuksa.val.feeders
+- [X] Create github pre-release of kuksa.val
+- [X] Create github pre-release of kuksa.val.feeders
 - [ ] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
