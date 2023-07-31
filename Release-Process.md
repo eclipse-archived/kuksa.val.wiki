@@ -14,7 +14,7 @@ See also content of previous releases
 - [X] Docker containers have been triggered and generated and tested for both this repo and feeders
 - [X] Create github pre-release of kuksa.val
 - [X] Create github pre-release of kuksa.val.feeders
-- [ ] Project lead informed
+- [X] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
 
