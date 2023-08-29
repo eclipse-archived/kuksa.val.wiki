@@ -45,11 +45,11 @@ doc | kuksa-doc | Only general and basic information, detailed documentation for
 jwt | kuksa-common
 kuksa_databroker (except *.proto) | [kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) |
 kuksa_databroker (*.proto only) | kuksa-common |
-kuksa-client | kuksa-python-client | Add python to name to separate from other clients?
+kuksa-client | kuksa-python-sdk | Call our "libs" SDK (might still decide later to split out cli client, but for now consider it an SDK tool/example
 kuksa-val-server | kuksa-val-server | Seb: Might not migrate it at all, just archive at old position?
 Kuksa_apps (s3) | kuksa-s3-app | Or do we want to see this as a service, e.g. kuksa-s3-service
 Kuksa_apps (node red) | kuksa-node-red-app | Or do we want to see this as a service, e.g. kuksa-node-red-service: Seb:Might potentially into kuksa-viss when adapted to databroker (I do think we will only do the websocket thingies there, as that is possible with vanilla node.red, GRPC would mean writing cusotm nodejs modukes). Maybe have legacy in val-server
-kuksa_go_client | kuksa-go-client
+kuksa_go_client | kuksa-go-sdk | follow same pattern as python
 proto | kuksa-common
 test | kuksa-test | Repo for general integration tests involving multiple components
 
