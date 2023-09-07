@@ -25,7 +25,7 @@ https://martin-thoma.com/software-development-stages/
 | KUKSA.val Mock Service| Alpha        | Only intended for test purposes      
 | KUKSA.val DDS Provider| Beta        | Not sufficiently tested/proven yet      
 | KUKSA.val Client      | Production/Stable        | Websocket connection functionality in status "Mature"  
-| KUKSA.val Databroker  | Production/Stable        | 
+| KUKSA.val Databroker  | Production/Stable        | [VISS/Websocket functionality](https://github.com/eclipse/kuksa.val/pull/642) in status "Alpha"
 | KUKSA.val DBC Feeder  | Production/Stable        | J1939 functionality in Alpha status as no public test files exist
 | KUKSA.val Server      | Mature        | No contributor showing strong interest in VISS/Websocket/C++
 | KUKSA.val Go Client      | Mature        | No contributor showing strong interest in Golang
