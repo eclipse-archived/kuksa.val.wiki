@@ -41,6 +41,10 @@ Or stricter:
 
 `markdown-link-check -q -a 403,200 *.md`
 
+To check all but ignore third party (submodule) code do:
+
+`find . -name \*.md -not -path "./kuksa-val-server/3rd-party-libs*" -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200`
+
 # Update Rust versions
 
 Find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
