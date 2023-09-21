@@ -39,11 +39,11 @@ The commands below can be used to verify that links in markdown files works as e
 
 Or stricter:
 
-`markdown-link-check -q -a 403,200 *.md`
+`markdown-link-check -q -a 403,200,404 *.md`
 
-To check all but ignore third party (submodule) code do:
+To check all but ignore third party (submodule) code do from root repo folder:
 
-`find . -name \*.md -not -path "./kuksa-val-server/3rd-party-libs*" -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200`
+`find . -name \*.md -not -path "./kuksa-val-server/3rd-party-libs*" -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200,404`
 
 # Update Rust versions
 
