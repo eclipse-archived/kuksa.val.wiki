@@ -15,7 +15,7 @@
 ## Report part
 wildcard for subcribe:
 https://github.com/boschglobal/kuksa.val/blob/master/doc/wildcard_matching.md
-/br
+</br>
 viss supporrt: 
 https://github.com/eclipse/kuksa.val/blob/master/doc/protocol/support.md#vissv2-in-kuksaval-databroker
 https://www.w3.org/TR/viss2-transport/#secure-websocket
