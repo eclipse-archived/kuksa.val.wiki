@@ -21,7 +21,8 @@ https://github.com/eclipse/kuksa.val/blob/master/doc/protocol/support.md#vissv2-
 https://www.w3.org/TR/viss2-transport/#secure-websocket
 
 ## Discussion part
-Who will be maintaining seat service blueprint? - Everyone can work on it. 
+Who will be maintaining seat service blueprint? - Everyone can work on it.
+<br> 
 Question if its valuable without (real) hardware. - maybe use mock service instead
 
 # Summary
