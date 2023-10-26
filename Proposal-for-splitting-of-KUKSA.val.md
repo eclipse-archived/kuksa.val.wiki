@@ -65,3 +65,45 @@ test | kuksa-test | Repo for general integration tests involving multiple compon
 4. Keep the old repo (i.e. this repo) open for 6 months for critical bug fixes (if any) and or backports of new functionality. This is to give downstream projects some time to move to the new structure  
 5. After 6 months put this repo in read-only-mode
 
+## How to move
+
+Follow this [manual](https://docs.github.com/en/get-started/using-git/splitting-a-subfolder-out-into-a-new-repository)
+
+```
+git clone https://github.com/newren/git-filter-repo
+```
+
+Example below showing how to extract common parts from kuksa.val
+
+```
+mkdir migration
+cd migration
+git clone https://github.com/eclipse/kuksa.val
+cd kuksa.val/
+~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path README.md --path .pre-commit-config.yaml --path data --path CONTRIBUTING.md --path LICENSE --path .flake8 --path jwt --path kuksa_certificates
+
+erik@debian4:~/migration/kuksa.val$ git status
+On branch master
+nothing to commit, working tree clean
+
+erik@debian4:~/migration/kuksa.val$ ls -la
+total 56
+drwxr-xr-x 7 erik erik  4096 Oct 26 14:17 .
+drwxr-xr-x 3 erik erik  4096 Oct 26 13:56 ..
+-rw-r--r-- 1 erik erik   890 Oct 26 13:56 CONTRIBUTING.md
+drwxr-xr-x 3 erik erik  4096 Oct 26 13:56 data
+-rw-r--r-- 1 erik erik    31 Oct 26 13:56 .flake8
+drwxr-xr-x 9 erik erik  4096 Oct 26 14:19 .git
+drwxr-xr-x 3 erik erik  4096 Oct 26 14:17 .github
+drwxr-xr-x 2 erik erik  4096 Oct 26 13:56 jwt
+drwxr-xr-x 3 erik erik  4096 Oct 26 13:56 kuksa_certificates
+-rw-r--r-- 1 erik erik 11356 Oct 26 13:56 LICENSE
+-rw-r--r-- 1 erik erik   503 Oct 26 13:56 .pre-commit-config.yaml
+-rw-r--r-- 1 erik erik  2779 Oct 26 13:56 README.md
+
+```
+
+~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path README.md --path .pre-commit-config.yaml --path data --path CONTRIBUTING.md --path LICENSE --path .flake8 --path jwt --path kuksa_certificates --path doc/KUKSA.val_data_broker/authorization.md
+
+Then do whatever movement/editing of files as needed
+
