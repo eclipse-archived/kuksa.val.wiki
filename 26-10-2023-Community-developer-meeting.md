@@ -6,18 +6,26 @@
     * subscribe for wildcards (Rafael)
     * viss support for databroker (Sebastian)
 * Discussion: 
+    * blueprint for seat service
 
 
 # Outcome
 ## Presentation part
 
 ## Report part
+wildcard for subcribe:
+https://github.com/boschglobal/kuksa.val/blob/master/doc/wildcard_matching.md
+viss supporrt: 
+https://github.com/eclipse/kuksa.val/blob/master/doc/protocol/support.md#vissv2-in-kuksaval-databroker
+https://www.w3.org/TR/viss2-transport/#secure-websocket
 
 ## Discussion part
-
+Who will be maintaining seat service blueprint? - Everyone can work on it. 
+Question if its valuable without (real) hardware. - maybe use mock service instead
 
 # Summary
 ## Links
+https://git.automotivelinux.org/apps/agl-service-hvac/tree/
 
 
-Participants: 
+Participants: 8
