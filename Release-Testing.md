@@ -174,7 +174,7 @@ erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metad
 
 Verify with Kuksa-client that connection works
 ```
-erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate ../kuksa_certificates/CA.pem --tls-server-name Server
+erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client grpcs://127.0.0.1:55555 --cacertificate ../kuksa_certificates/CA.pem --tls-server-name Server
 ...
 Secure gRPC channel connected.
 Test Client> authorize ../jwt/provide-all.token
@@ -242,7 +242,8 @@ Test as above for TLS + Token
 
 
 ```
-erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host ghcr.io/eclipse/kuksa.val/kuksa-client:master --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate /certs/CA.pem --tls-server-name Server
+erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host kuksa-client:latest --cacertificate /certs/CA.pem --tls-server-name Server grpcs://127.0.0.1:55555
+
 Welcome to Kuksa Client version 0.1.6
 ...
 Secure gRPC channel connected.
@@ -265,6 +266,9 @@ Test Client>
 ```
 ## databroker-cli docker
 
+```
+erik@debian4:~/kuksa.val$ docker run --rm -it --net=host -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt databroker-cli:latest --token-file /jwt/provide-all.token --ca-cert /certs/CA.pem
+```
 # KUKSA Server (native, TLS + cert)
 
 This is the default setting if using default config
@@ -277,8 +281,10 @@ This is the default setting if using default config
 
 Do as below, checks given as comments with `#`
 
+**Note**: On newer versions tokens seems to be in `Default tokens directory: /kuksa-client/_internal/kuksa_certificates/jwt`
+
 ```
-erik@debian3:~/kuksa.val$ docker run --rm -it --net=host kuksa-client:latest
+erik@debian4:~/kuksa.val$ docker run --rm -it --net=host kuksa-client:latest wss://127.0.0.1:8090
 Welcome to Kuksa Client version 0.4.0a5.post9+git.77a1d363
 
 # Verify that version is as expected
@@ -318,7 +324,7 @@ Test with kuksa-client like above
 
 ## DBCFeeder
 
-Change config to connect to KUKSA.val, typically use:
+Change config to connect to KUKSA.val server, typically use:
 
 ```
 
