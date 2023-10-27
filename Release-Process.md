@@ -1,20 +1,21 @@
 See also content of previous releases
 
-# Checklist 0.4.0
+# Checklist 0.4.1
 
 - [X] Make sure we are feature complete
+- [X] Check links
 - [X] Update RUST versions
 - [X] Create kuksa-client PyPI pre-release 
-- [X] Perform testing
-- [X] Create local release tag
-- [X] Upload "official" PyPI release
-- [X] Update kuksa.val.feeder components to use new PyPI release and test them
-- [X] Feeder test passed (Not Alpha components/features)
-- [X] Create github tag for both kuksa.val and kuksa.val.feeders
-- [X] Docker containers have been triggered and generated and tested for both this repo and feeders
-- [X] Create github pre-release of kuksa.val
-- [X] Create github pre-release of kuksa.val.feeders
-- [X] Project lead informed
+- [ ] Perform testing
+- [ ] Create local release tag
+- [ ] Upload "official" PyPI release
+- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
+- [ ] Feeder test passed (Not Alpha components/features)
+- [ ] Create github tag for both kuksa.val and kuksa.val.feeders
+- [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
+- [ ] Create github pre-release of kuksa.val
+- [ ] Create github pre-release of kuksa.val.feeders
+- [ ] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
 
@@ -97,6 +98,7 @@ The pre-release identifier (`a1` above) shall follow PEP versioning rules. As of
 You can check that you get the wanted version like below. If you get something saying `post` or `dirty` your repository is likely not clean or you have not tagged the latest commit. The warning comes from [pyproject.toml](https://github.com/eclipse/kuksa.val/blob/master/kuksa-client/pyproject.toml) but does not have any effect.
 
 ```console
+user@debian:~/kuksa.val/kuksa-client$ pip install setuptools-git-versioning
 user@debian:~/kuksa.val/kuksa-client$ python -m setuptools_git_versioning
 [2023-04-13 10:51:37,352]  WARNING: tag_filter is not a valid function reference: Wrong reference name: [0-9]+.[0-9]+.[0-9]+
 [2023-04-13 10:51:37,481]  WARNING: tag_filter is not a valid function reference: Wrong reference name: [0-9]+.[0-9]+.[0-9]+
