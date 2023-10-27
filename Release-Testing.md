@@ -1,4 +1,4 @@
-_Note: Needs to be updated when https://github.com/eclipse/kuksa.val/pull/658 is merged_
+
 
 This page intends to list the tests that we shall/must do before we do a release for this repository. The intention of the release test is to do a reasonable regression test for components listed as Beta/Production/Stable/Mature in the [KUKSA Component Maturity Overview](https://github.com/eclipse/kuksa.val/wiki/KUKSA.val-Component-Maturity). It is assumed that new features of individual components have been thoroughly tested, the focus of the release test is to verify that there are no regressions. For capacity reasons the tests have no intention to cover all possible use cases.
 
