@@ -16,7 +16,7 @@ This page intends to list the tests that we shall/must do before we do a release
 ## Python Client test
 
 ```
-(kuksa-client) erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --insecure
+(kuksa-client) erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client grpc://127.0.0.1:55555
 
 
 Test Client> setValue Vehicle.Speed 33
@@ -81,7 +81,7 @@ Start DBC Feeder using default settings
 erik@debian3:~/kuksa.val.feeders/dbc2val$ ./dbcfeeder.py
 
 
-Let it run for a while, verify with Python client (or databroker CLI) that Vehicle.Speed change now and then.
+Let it run for a while, verify with Python client (or databroker CLI) that Vehicle.Speed change now and then (it takes some time to see the first change).
 ```
 Test Client> getValue Vehicle.Speed                          
 {
@@ -106,6 +106,12 @@ Test Client> getValue Vehicle.Speed
 
 This is somewhat tricky. the trick seems to be to make sure that you use the default Python version of your distribution, i.e. not something you have sideloaded. Also using a different port is needed. To test:
 
+```
+sudo apt install gpsd-clients gpsd-tools
+# Then if needed change python3 to point at "default system python", typically `/usr/bin/python3.11` or similar
+sudo update-alternatives --config python3
+```
+
 Run gpsfake:
 
 ```
@@ -117,6 +123,7 @@ gpsfake: log cycle of simplelog_example.nmea begins.
 
 Run gps2val:
 
+*Make sure `python` points at wanted version, or possible specify it manually like `/usr/local/bin/python3.10`*
 ```
 erik@debian3:~/kuksa.val.feeders/gps2val$ python gpsd_feeder.py --protocol grpc --port 55555 --insecure true --gpsd_port 2949
 2023-07-20 15:26:32,525 INFO gpsfeeder: No configuration file found. Using default values.
@@ -213,12 +220,17 @@ sdv.databroker.v1 >
 
 # Databroker Docker
 
-Verify first that `Databroker:master` is recently built and there is no pending/queued builds
+Verify first that `Databroker:master` is recently built and there is no pending/queued builds.
+
+
 
 ```
 erik@debian3:~/kuksa.val/kuksa_databroker$ docker pull ghcr.io/eclipse/kuksa.val/databroker:master
 erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa.val/kuksa_certificates:/certs   ghcr.io/eclipse/kuksa.val/databroker:master --tls-cert /certs/Server.pem --tls-private-key /certs/Server.key --jwt-public-key /certs/jwt/jwt.key.pub
 ```
+
+*Then repeat test for local build*
+
 
 ## Kuksa-client (native)
 
