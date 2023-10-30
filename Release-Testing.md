@@ -424,5 +424,12 @@ Successfully connected to http://127.0.0.1:55555/
 sdv.databroker.v1 > 
 ```
 
+## Server
 
+```
+docker run -it --rm -p 127.0.0.1:8090:8090 -e LOG_LEVEL=ALL ghcr.io/eclipse/kuksa.val/kuksa-val:0.4.1
+
+docker run --rm -it --net=host -v /home/erik/kuksa.val/kuksa_certificates:/certs ghcr.io/eclipse/kuksa.val/kuksa-client:0.4.1 wss://127.0.0.1:8090 --cacertificate /certs/CA.pem --tls-server-name Server
+
+```
 
