@@ -6,11 +6,11 @@ See also content of previous releases
 - [X] Check links
 - [X] Update RUST versions
 - [X] Create kuksa-client PyPI pre-release 
-- [ ] Perform testing
-- [ ] Create local release tag
-- [ ] Upload "official" PyPI release
-- [ ] Update kuksa.val.feeder components to use new PyPI release and test them
-- [ ] Feeder test passed (Not Alpha components/features)
+- [X] Perform testing
+- [X] Create local release tag
+- [X] Upload "official" PyPI release
+- [X] Update kuksa.val.feeder components to use new PyPI release and test them
+- [X] Feeder test passed (Not Alpha components/features)
 - [ ] Create github tag for both kuksa.val and kuksa.val.feeders
 - [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
 - [ ] Create github pre-release of kuksa.val
@@ -77,6 +77,20 @@ Verify that databroker-cli reports right version
   ⠀⠀⠻⣿⣷⡄⣿⣿⠀⠀⠀⢀⣠⣾⣿⠟    databroker-cli                
   ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
 ```
+
+# Docker containers
+
+Trigger builds manually
+
+![image](https://github.com/eclipse/kuksa.val/assets/30996601/9da01e3d-865b-4c4c-b2b2-0b6f822fc1a1)
+
+In total four builds, below plus kuksa-val:
+
+![image](https://github.com/eclipse/kuksa.val/assets/30996601/0e7f1e03-e2bb-4682-ab3b-e45cdb5106f0)
+
+
+Do the same for [feeder](https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process#create-docker-releases)
+
 
 # Creating Releases/Pre-releases for kuksa-client
 
@@ -210,6 +224,7 @@ See https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process
 Take latest arm64/amd64 images from latest build on `master` (or the right tag)
 
 https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker_build.yml
+
 https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_build.yml
 
 I.e. in total 4 *.zip files shall be downloaded and added to the release
