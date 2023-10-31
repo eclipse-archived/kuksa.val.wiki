@@ -11,10 +11,11 @@ See also content of previous releases
 - [X] Upload "official" PyPI release
 - [X] Update kuksa.val.feeder components to use new PyPI release and test them
 - [X] Feeder test passed (Not Alpha components/features)
-- [ ] Create github tag for both kuksa.val and kuksa.val.feeders
-- [ ] Docker containers have been triggered and generated and tested for both this repo and feeders
-- [ ] Create github pre-release of kuksa.val
-- [ ] Create github pre-release of kuksa.val.feeders
+- [X] Create github tag for both kuksa.val and kuksa.val.feeders
+- [X] Docker containers have been triggered and generated and tested for both this repo and feeders
+- [X] Create github pre-release of kuksa.val
+- [X] Create github pre-release of kuksa.val.feeders
+- [ ] Merge release-branches (if used) back to master/main
 - [ ] Project lead informed
 - [ ] Official release approval received
 - [ ] Releases transformed to official releases
