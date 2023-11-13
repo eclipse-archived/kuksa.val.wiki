@@ -1,6 +1,6 @@
 See also content of previous releases
 
-# Checklist 0.4.1
+# Checklist
 
 - [X] Make sure we are feature complete
 - [X] Check links
@@ -9,6 +9,7 @@ See also content of previous releases
 - [X] Perform testing
 - [X] Create local release tag
 - [X] Upload "official" PyPI release
+- [X] Update Python requirement files
 - [X] Update kuksa.val.feeder components to use new PyPI release and test them
 - [X] Feeder test passed (Not Alpha components/features)
 - [X] Create github tag for both kuksa.val and kuksa.val.feeders
@@ -78,6 +79,11 @@ Verify that databroker-cli reports right version
   ⠀⠀⠻⣿⣷⡄⣿⣿⠀⠀⠀⢀⣠⣾⣿⠟    databroker-cli                
   ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
 ```
+
+# Update Python requirement files
+
+* Adapt all `requirements.in`, `requirements.txt` (search for `requirements*` files) so they use the official kuksa-client version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile -U requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
+* Review all *.in/*.txt-files; check if there is a need to do any update in dependencies. In the future check for known vulnerabilities. Regnerating with `-U` typically makes sense
 
 # Docker containers
 
