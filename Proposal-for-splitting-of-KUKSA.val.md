@@ -103,7 +103,14 @@ drwxr-xr-x 3 erik erik  4096 Oct 26 13:56 kuksa_certificates
 
 ```
 
+```
 ~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path README.md --path .pre-commit-config.yaml --path data --path CONTRIBUTING.md --path LICENSE --path .flake8 --path jwt --path kuksa_certificates --path doc/KUKSA.val_data_broker/authorization.md
+```
 
 Then do whatever movement/editing of files as needed
 
+## Moving kuksa-client
+
+```
+erik@debian4:~/migration/kuksa.val$ ~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path .github/workflows/kuksa-client.yml --path README.md --path .pre-commit-config.yaml  --path CONTRIBUTING.md --path LICENSE --path .flake8 --path kuksa-client
+```
