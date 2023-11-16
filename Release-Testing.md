@@ -173,6 +173,8 @@ erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metad
 ## Kuksa-client
 
 Verify with Kuksa-client that connection works
+
+### Old location
 ```
 erik@debian3:~/kuksa.val/kuksa-client$ kuksa-client grpcs://127.0.0.1:55555 --cacertificate ../kuksa_certificates/CA.pem --tls-server-name Server
 ...
@@ -193,6 +195,50 @@ Test Client> getValue Vehicle.Speed
 }
 
 Test Client> 
+
+```
+
+### New location
+
+```
+erik@debian4:~/kuksa-python-sdk/kuksa-client$ kuksa-client grpcs://127.0.0.1:55555 --cacertificate /home/erik/kuksa-common/tls/CA.pem --tls-server-name Server
+
+     ⢀⣤⣶⣾⣿⢸⣿⣿⣷⣶⣤⡀
+    ⣴⣿⡿⠋⣿⣿   ⠈⠙⢿⣿⣦
+   ⣾⣿⠋  ⣿⣿  ⣶⣿  ⠙⣿⣷
+  ⣸⣿⠇   ⣿⣿⠠⣾⡿⠃   ⠸⣿⣇  ⣶ ⣠⡶⠂ ⣶  ⢰⡆ ⢰⡆⢀⣴⠖ ⢠⡶⠶⠶⡦   ⣰⣶⡀
+  ⣿⣿    ⠿⢿⣷⣦⡀     ⣿⣿  ⣿⢾⣏   ⣿  ⢸⡇ ⢸⡷⣿⡁  ⠘⠷⠶⠶⣦  ⢠⡟⠘⣷
+  ⢹⣿⡆   ⣿⣶⠈⢻⣿⡆   ⢰⣿⡏  ⠿ ⠙⠷⠄ ⠙⠷⠶⠟⠁ ⠸⠇⠈⠻⠦ ⠐⠷⠶⠶⠟ ⠠⠿⠁ ⠹⠧
+   ⢿⣿⣄  ⣿⣿  ⠿⣿  ⣠⣿⡿
+    ⠻⣿⣷⡄⣿⣿   ⢀⣠⣾⣿⠟    kuksa-client CLI
+     ⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     0.0.0
+
+Default tokens directory: /home/erik/kuksa-python-sdk/submodules/kuksa.val/kuksa_certificates/jwt
+
+Connecting to VSS server at 127.0.0.1 port 55555 using KUKSA GRPC protocol.
+TLS will be used.
+INFO 2023-11-16 10:36:56,850 kuksa_client.grpc Using TLS with Root CA from /home/erik/kuksa-common/tls/CA.pem
+INFO 2023-11-16 10:36:56,855 kuksa_client.grpc Using client private key and certificates, mutual TLS supported if supported by server
+INFO 2023-11-16 10:36:56,855 kuksa_client.grpc.aio Establishing secure channel
+INFO 2023-11-16 10:36:56,855 kuksa_client.grpc.aio Using TLS server name Server
+INFO 2023-11-16 10:36:56,909 kuksa_client.grpc.aio Unauthenticated channel started
+Secure gRPC channel connected.
+
+
+Test Client> authorize /home/erik/kuksa-common/jwt/actuate-provide-all.token 
+"Authenticated"
+
+Test Client> setValue Vehicle.Speed 33
+OK
+
+Test Client> getValue Vehicle.Speed
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 33.0,
+        "timestamp": "2023-11-16T09:37:49.769857+00:00"
+    }
+}
 
 ```
 
