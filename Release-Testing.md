@@ -286,6 +286,7 @@ Test as above for TLS + Token
 
 **Note: Verify that correct version is shown!**
 
+### Old kuksa.val repo
 
 ```
 erik@debian3:~/kuksa.val/kuksa-client$ docker run --rm -it -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt --net=host kuksa-client:latest --cacertificate /certs/CA.pem --tls-server-name Server grpcs://127.0.0.1:55555
@@ -310,6 +311,50 @@ Test Client> getValue Vehicle.Speed
 
 Test Client> 
 ```
+
+### new repo
+
+```
+erik@debian4:~/kuksa-python-sdk/kuksa-client$ docker run --rm -it -v /home/erik/kuksa-common/tls:/tls -v /home/erik/kuksa-common/jwt:/jwt --net=host kuksa-client:latest --cacertificate /tls/CA.pem --tls-server-name Server grpcs://127.0.0.1:55555
+
+     ⢀⣤⣶⣾⣿⢸⣿⣿⣷⣶⣤⡀
+    ⣴⣿⡿⠋⣿⣿   ⠈⠙⢿⣿⣦
+   ⣾⣿⠋  ⣿⣿  ⣶⣿  ⠙⣿⣷
+  ⣸⣿⠇   ⣿⣿⠠⣾⡿⠃   ⠸⣿⣇  ⣶ ⣠⡶⠂ ⣶  ⢰⡆ ⢰⡆⢀⣴⠖ ⢠⡶⠶⠶⡦   ⣰⣶⡀
+  ⣿⣿    ⠿⢿⣷⣦⡀     ⣿⣿  ⣿⢾⣏   ⣿  ⢸⡇ ⢸⡷⣿⡁  ⠘⠷⠶⠶⣦  ⢠⡟⠘⣷
+  ⢹⣿⡆   ⣿⣶⠈⢻⣿⡆   ⢰⣿⡏  ⠿ ⠙⠷⠄ ⠙⠷⠶⠟⠁ ⠸⠇⠈⠻⠦ ⠐⠷⠶⠶⠟ ⠠⠿⠁ ⠹⠧
+   ⢿⣿⣄  ⣿⣿  ⠿⣿  ⣠⣿⡿
+    ⠻⣿⣷⡄⣿⣿   ⢀⣠⣾⣿⠟    kuksa-client CLI
+     ⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     0.0.0
+
+Default tokens directory: /kuksa-client/_internal/kuksa_client/kuksa_server_certificates/jwt
+
+Connecting to VSS server at 127.0.0.1 port 55555 using KUKSA GRPC protocol.
+TLS will be used.
+INFO 2023-11-16 09:43:54,901 kuksa_client.grpc Using TLS with Root CA from /tls/CA.pem
+INFO 2023-11-16 09:43:54,902 kuksa_client.grpc Using client private key and certificates, mutual TLS supported if supported by server
+INFO 2023-11-16 09:43:54,902 kuksa_client.grpc.aio Establishing secure channel
+INFO 2023-11-16 09:43:54,902 kuksa_client.grpc.aio Using TLS server name Server
+INFO 2023-11-16 09:43:54,966 kuksa_client.grpc.aio Unauthenticated channel started
+Secure gRPC channel connected.
+Test Client> authorize /jwt/provide-all.token
+"Authenticated"
+
+Test Client> setValue Vehicle.Speed 63
+OK
+
+Test Client> getValue Vehicle.Speed
+{
+    "path": "Vehicle.Speed",
+    "value": {
+        "value": 63.0,
+        "timestamp": "2023-11-16T09:44:11.296047+00:00"
+    }
+}
+
+Test Client> 
+```
+
 ## databroker-cli docker
 
 ```
