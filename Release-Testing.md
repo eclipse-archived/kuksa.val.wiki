@@ -372,6 +372,8 @@ This is the default setting if using default config
 
 Do as below, checks given as comments with `#`
 
+### Old kuksa.val
+
 **Note**: On newer versions tokens seems to be in `Default tokens directory: /kuksa-client/_internal/kuksa_certificates/jwt`
 
 ```
@@ -399,6 +401,60 @@ Test Client> getValue Vehicle.Speed
 # OK
 
 Test Client> 
+```
+
+### New repo
+
+```
+erik@debian4:~/kuksa-python-sdk$ docker run --rm -it --net=host kuksa-client:latest wss://127.0.0.1:8090
+
+     ⢀⣤⣶⣾⣿⢸⣿⣿⣷⣶⣤⡀
+    ⣴⣿⡿⠋⣿⣿   ⠈⠙⢿⣿⣦
+   ⣾⣿⠋  ⣿⣿  ⣶⣿  ⠙⣿⣷
+  ⣸⣿⠇   ⣿⣿⠠⣾⡿⠃   ⠸⣿⣇  ⣶ ⣠⡶⠂ ⣶  ⢰⡆ ⢰⡆⢀⣴⠖ ⢠⡶⠶⠶⡦   ⣰⣶⡀
+  ⣿⣿    ⠿⢿⣷⣦⡀     ⣿⣿  ⣿⢾⣏   ⣿  ⢸⡇ ⢸⡷⣿⡁  ⠘⠷⠶⠶⣦  ⢠⡟⠘⣷
+  ⢹⣿⡆   ⣿⣶⠈⢻⣿⡆   ⢰⣿⡏  ⠿ ⠙⠷⠄ ⠙⠷⠶⠟⠁ ⠸⠇⠈⠻⠦ ⠐⠷⠶⠶⠟ ⠠⠿⠁ ⠹⠧
+   ⢿⣿⣄  ⣿⣿  ⠿⣿  ⣠⣿⡿
+    ⠻⣿⣷⡄⣿⣿   ⢀⣠⣾⣿⠟    kuksa-client CLI
+     ⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     0.4.2.post0+git.10f61d1d.dirty
+
+Default tokens directory: /kuksa-client/_internal/kuksa_client/kuksa_server_certificates/jwt
+
+Connecting to VSS server at 127.0.0.1 port 8090 using VISS protocol.
+TLS will be used.
+connect to wss://127.0.0.1:8090
+Websocket connected. Negotiated subprotocol None
+
+Test Client> authorize /kuksa-client/_internal/kuksa_client/kuksa_server_certificates/jwt/super-admin.json.token 
+{
+  "TTL": 1767225599,
+  "action": "authorize",
+  "requestId": "f94ca2a2-6133-4f0a-b8b1-39ce6ee07a99",
+  "ts": "2023-11-16T10:04:02.1700129042Z"
+}
+
+Test Client> setValue Vehicle.Speed 5
+{
+  "action": "set",
+  "requestId": "6c6ac3df-6be9-4e9d-b216-f21a7e455416",
+  "ts": "2023-11-16T10:04:14.1700129054Z"
+}
+
+Test Client> getValue Vehicle.Speed  
+{
+  "action": "get",
+  "data": {
+    "dp": {
+      "ts": "2023-11-16T10:04:14.173862849Z",
+      "value": "5.0"
+    },
+    "path": "Vehicle.Speed"
+  },
+  "requestId": "0ee1fca1-c898-4416-88e5-b578ce988364",
+  "ts": "2023-11-16T10:04:21.1700129061Z"
+}
+
+
 ```
 
 # KUKSA Server Docker
