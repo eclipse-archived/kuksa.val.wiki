@@ -112,6 +112,8 @@ sudo apt install gpsd-clients gpsd-tools
 sudo update-alternatives --config python3
 ```
 
+*Some distros have gpsd which maybe is sufficient*
+
 Run gpsfake:
 
 ```
