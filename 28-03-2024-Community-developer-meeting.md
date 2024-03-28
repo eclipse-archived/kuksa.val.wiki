@@ -13,8 +13,8 @@
 ## Presentation part
 ## Report part
 Migration:
-How do we handle archiving of repositories?
-What about docker containers? -> let them live: Will they survive after archiving?
+* How do we handle archiving of repositories?
+* What about docker containers? -> let them live: Will they survive after archiving?
 ## Discussion part
 
 
